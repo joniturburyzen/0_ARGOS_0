@@ -3,9 +3,13 @@ import json, os, re, threading
 from mitmproxy import http
 from urllib.parse import urlparse
 
-_QUEUE   = r"C:\\Users\\user\\AppData\\Roaming\\.appdata\\ARGOS\\proxy_queue.jsonl"
-_FILTER  = "example.com"
-_MNR     = r"C:\\Users\\user\\AppData\\Roaming\\.appdata\\ARGOS\\mnr_rules.json"      # reglas Match&Replace (JSON, editables desde el GUI)
+# Rutas portables: APPDATA\ARGOS. ARGOS reescribe este addon al arrancar una
+# captura con proxy con las rutas reales de la instancia; esta versión genérica
+# sirve para uso standalone (p.ej. proxy móvil de argos_gui.py).
+_ARGOS_DIR = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "ARGOS")
+_QUEUE   = os.path.join(_ARGOS_DIR, "proxy_queue.jsonl")
+_FILTER  = ""             # scope de dominio; vacío = captura sin filtro
+_MNR     = os.path.join(_ARGOS_DIR, "mnr_rules.json")      # reglas Match&Replace (JSON, editables desde el GUI)
 _MNR_ST  = [-1.0]             # mtime de la última carga (recarga en caliente)
 _MNR_R   = []                 # reglas activas
 _LOCK    = threading.Lock()

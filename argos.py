@@ -2833,19 +2833,23 @@ def run_argos(target_url=None, domain_filter=None, stop_flag=None, on_finding=No
     _proxy_queue  = None
     _proxy_offset = 0
 
-    # ── PIVOT pivot: mostrar emails/telefonos pendientes de investigar ──
-    _pivot_file = Path(r"C:\Users\user\AppData\Roaming\.appdata\PIVOTDATA") / "pivot_queue.json"
-    if _pivot_file.exists():
-        try:
-            _pivot_data = json.loads(_pivot_file.read_text(encoding="utf-8"))
-            if _pivot_data:
-                print(f"\n  {Y}[PIVOT PIVOT] {len(_pivot_data)} entrada(s) pendientes en PIVOTDATA/pivot_queue.json{X}")
-                for _e in _pivot_data[:5]:
-                    print(f"    {_e.get('field','?')}: {str(_e.get('value',''))[:60]}  [{_e.get('source','')}]")
-                if len(_pivot_data) > 5:
-                    print(f"    ... y {len(_pivot_data) - 5} mas")
-        except Exception:
-            pass
+    # ── Pivot opcional: cola de tareas pendientes de investigar (emails/teléfonos).
+    # Desactivado por defecto. Se activa definiendo la variable de entorno
+    # ARGOS_PIVOT_QUEUE con la ruta de un JSON [{field, value, source}, ...].
+    _pivot_env = os.environ.get("ARGOS_PIVOT_QUEUE")
+    if _pivot_env:
+        _pivot_file = Path(_pivot_env)
+        if _pivot_file.exists():
+            try:
+                _pivot_data = json.loads(_pivot_file.read_text(encoding="utf-8"))
+                if _pivot_data:
+                    print(f"\n  {Y}[PIVOT] {len(_pivot_data)} entrada(s) pendientes en {_pivot_file.name}{X}")
+                    for _e in _pivot_data[:5]:
+                        print(f"    {_e.get('field','?')}: {str(_e.get('value',''))[:60]}  [{_e.get('source','')}]")
+                    if len(_pivot_data) > 5:
+                        print(f"    ... y {len(_pivot_data) - 5} mas")
+            except Exception:
+                pass
 
     def add_finding(f):
         with _scan_lock:

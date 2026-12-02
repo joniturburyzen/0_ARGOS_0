@@ -141,8 +141,8 @@ Target autocompletado (o "usar URL de la sesión"), output en vivo, ⏹ Parar qu
 ### Windows
 
 ```bash
-git clone https://github.com/joniturburyzen/ARGOS.git
-cd ARGOS
+git clone https://github.com/joniturburyzen/0_ARGOS_0.git
+cd 0_ARGOS_0
 pip install -r requirements.txt
 python argos_eye.py
 ```
@@ -151,8 +151,8 @@ python argos_eye.py
 
 ```bash
 brew install python
-git clone https://github.com/joniturburyzen/ARGOS.git
-cd ARGOS
+git clone https://github.com/joniturburyzen/0_ARGOS_0.git
+cd 0_ARGOS_0
 pip3 install -r requirements.txt
 # si da "externally managed environment":
 pip3 install --break-system-packages -r requirements.txt

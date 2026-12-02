@@ -2,7 +2,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 import os, subprocess, traceback
 
-LOG = r"C:\Users\user\Desktop\launcher_debug.log"
+LOG = os.path.join(os.environ.get("TEMP") or os.path.expanduser("~"), "argos_launcher_debug.log")
 
 def log(msg):
     with open(LOG, "a", encoding="utf-8") as f:
@@ -13,8 +13,9 @@ log("=== Launcher_ARGOS iniciado ===")
 # ── CONFIG ──────────────────────────────────────────────────────
 IMG_FILE      = "btn_argos.jpg"
 IMG_FILE_MINI = "mini_argos.jpg"
-TARGET        = r"C:\Users\user\AppData\Roaming\.appdata\ARGOS\ARGOS.bat"
-MINI_TARGET   = r"C:\Users\user\AppData\Roaming\.appdata\ARGOS\output"
+_ARGOS_DIR  = os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "ARGOS")
+TARGET      = os.path.join(_ARGOS_DIR, "ARGOS.bat")
+MINI_TARGET = os.path.join(_ARGOS_DIR, "output")
 
 W, H    = 110, 110
 MW, MH  = 11, 11

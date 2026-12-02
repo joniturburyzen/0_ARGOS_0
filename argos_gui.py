@@ -13,11 +13,8 @@ sys.path.insert(0, str(ARGOS_DIR))
 try:
     import argos
 except ModuleNotFoundError:
-    # Fallback to vault path in AppData
-    appdata = os.environ.get("APPDATA", r"C:\Users\user\AppData\Roaming")
-    vault_path = Path(appdata) / ".appdata" / "ARGOS"
-    if str(vault_path) not in sys.path:
-        sys.path.insert(0, str(vault_path))
+    # Fallback: instalación portable — argos.py vive junto a este script
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     import argos
 
 # Colors: Cyberpunk Terminal Palette
