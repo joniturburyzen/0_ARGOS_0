@@ -1,0 +1,31 @@
+# Perfiles de Chrome (datos personales)
+chrome-profile/
+chrome-profile-clean/
+
+# Salida generada
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.bak*
+argos_backup_*.py
+
+# Desarrollo / tests internos
+_run_test.py
+test_fstring.py
+
+# Launchers con rutas hardcodeadas (específicos del setup local)
+ARGOS.bat
+argos_eye.bat
+XSS_RECEPTOR.bat
+SYNC_PASSWORDS.bat
+
+# Flags de estado
+.mitm_cert_ok
+
+# Datos de sesión reales / rutas locales — NUNCA commitear
+repeater_queue.jsonl
+proxy_queue.jsonl
+mnr_rules.json
+SYNC_PASSWORDS.bat

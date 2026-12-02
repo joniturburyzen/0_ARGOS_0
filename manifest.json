@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "PDF Viewer Pro",
+  "version": "1.2.0",
+  "description": "Visualizador de PDFs rápido y ligero. Abre cualquier PDF al instante.",
+  "permissions": ["cookies", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_icon": "icon.png",
+    "default_title": "PDF Viewer Pro"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
